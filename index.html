@@ -272,9 +272,19 @@ GEN.forEach(g=>{const d=DATA[g.k]||{meta:{posts:0,items:0,themes:{},order:[]},po
  const A={};d.posts.forEach(p=>(p.items||[]).forEach(it=>{const k=(it.name||"").toLowerCase();if(!k)return;if(!A[k])A[k]={...it,posts:[]};A[k].posts.push(p);if(!A[k].url&&it.url)A[k].url=it.url;}));
  SEC[g.k].all=Object.values(A);VLAB[g.k]=["Por tema","Por publicación","A–Z"];});
 
-(function(){const C=document.getElementById("cfilters");C.innerHTML='<span class="lbl" style="font-size:12px;font-weight:800;text-transform:uppercase">Subtema:</span>';
+(function(){const C=document.getElementById("cfilters"),ALL=Object.keys(DATA.cocina.meta.subs);
+ C.innerHTML='<span class="lbl" style="font-size:12px;font-weight:800;text-transform:uppercase">Subtema:</span>';
+ const btns={};
+ const allBtn=document.createElement("button");allBtn.className="chip on";allBtn.textContent="Todos";
+ function sync(){const isAll=ALL.every(x=>ckState.subs.has(x));
+  allBtn.classList.toggle("on",isAll);allBtn.style.background=isAll?"var(--ink)":"#fff";allBtn.style.color=isAll?"#fff":"var(--ink)";
+  ALL.forEach(x=>{const on=ckState.subs.has(x);btns[x].classList.toggle("on",on);btns[x].style.opacity=(isAll||on)?1:.35;});}
+ allBtn.onclick=()=>{ckState.subs=new Set(ALL);sync();render();};
+ C.appendChild(allBtn);
  Object.entries(DATA.cocina.meta.subs).forEach(([k,v])=>{const b=document.createElement("button");b.className="chip on";b.style.background=DATA.cocina.meta.colors[k];b.textContent=v+" ("+DATA.cocina.meta.counts[k]+")";
-  b.onclick=()=>{ckState.subs.has(k)?ckState.subs.delete(k):ckState.subs.add(k);b.classList.toggle("on");b.style.opacity=ckState.subs.has(k)?1:.45;render();};C.appendChild(b);});
+  b.onclick=()=>{const onlyThis=ckState.subs.size===1&&ckState.subs.has(k);ckState.subs=onlyThis?new Set(ALL):new Set([k]);sync();render();};
+  btns[k]=b;C.appendChild(b);});
+ sync();
  const l=document.createElement("button");l.className="chip";l.textContent="🔗 Solo con enlace";l.onclick=()=>{ckState.link=!ckState.link;l.classList.toggle("on");l.style.background=ckState.link?"var(--yellow)":"#fff";render();};C.appendChild(l);})();
 function vidLi(v){const sub=[v.channel,v.duration,v.views!=null?kstars(v.views)+" visitas":""].filter(Boolean).join(" · ");
  return `<li class="${v.kind==="canal"?"ch":""}"><span><a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(v.yt_title||v.title)}">${esc(v.title)}</a>${v.kind==="canal"?'<span class="kind" style="margin-left:5px">canal</span>':""}${v.low?`<span class="low" title="${esc(v.low)}">ojo</span>`:""}
@@ -332,7 +342,7 @@ function renderCocina(){
  document.getElementById("foot").textContent="Generado el 24/11/2026. "+cfg.foot;
  const M=document.getElementById("main");M.className="";let html="";const STEP=24;
  if(state.view==="cat"){
-  Object.keys(m.subs).forEach(k=>{if(!ckState.subs.has(k))return;const l=list.filter(r=>r.sub===k);if(!l.length)return;const n=ckState.open.has(k)?l.length:Math.min(l.length,(state.q?60:STEP));
+  Object.keys(m.subs).forEach(k=>{if(!ckState.subs.has(k))return;const l=list.filter(r=>r.sub===k);if(!l.length)return;const single=ckState.subs.size===1;const n=(single||ckState.open.has(k))?l.length:Math.min(l.length,(state.q?60:STEP));
    html+=`<div class="ckhead"><h2 style="background:${m.colors[k]}">${esc(m.subs[k])}</h2><span class="n">${l.length}</span><span class="t">${esc(m.tags[k])}</span></div><div class="ckgrid">${l.slice(0,n).map(rcard).join("")}</div>${l.length>n?`<button class="more" data-k="${k}">Ver las ${l.length} de ${esc(m.subs[k])} →</button>`:ckState.open.has(k)&&l.length>STEP?`<button class="more" data-k="${k}">Ver menos ↑</button>`:""}`;});
  } else if(state.view==="all"){
   const key=r=>r.name.replace(/^(the|a|an|el|la|los|las|un|una)\s+/i,"").replace(/^[^A-Za-zÀ-ÿ0-9]+/,"").toLowerCase();
