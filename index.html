@@ -4,7 +4,7 @@
 <meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mi colección: webs, repos, libros, vídeos, cocina, documentales, música, hacking, salud, producción y más</title>
+<title>Fonki's Collection</title>
 <style>
 :root{--orange:#ffb054;--cream:#fbf6ea;--ink:#111;--pink:#ff9ecf;--yellow:#ffe066;--blue:#a8d8ff;--green:#b8f2c2;--magenta:#ff6eb4;--mint:#6ee7c5;--sh:5px 5px 0 var(--ink)}
 *{box-sizing:border-box}
@@ -286,6 +286,7 @@ mark{background:var(--yellow);color:var(--ink);font-weight:800;border-radius:4px
  .mvc{grid-template-columns:100px minmax(0,1fr)}
  .mvposter{min-height:150px}
 }
+#legend{display:none!important}
 </style>
 </head>
 <body>
@@ -315,7 +316,7 @@ mark{background:var(--yellow);color:var(--ink);font-weight:800;border-radius:4px
  <div class="chips2" id="cpfilters" style="display:none"></div>
  <div class="chips2" id="mvfilters" style="display:none"></div>
 </div>
-<div class="legend" id="legend"></div>
+<div class="legend" id="legend" hidden></div>
 </div>
 <main id="main" class="grid"></main>
 <footer id="foot"></footer>
@@ -581,7 +582,7 @@ function mvCard(m){
 function renderMovies(){
  const M=document.getElementById("main");M.className="";
  const date=mvDate((DATA.movies.meta||{}).streaming_checked_at);
- document.getElementById("ttl").innerHTML='<span style="background:#ffc4a3">Movies</span> · mi colección';
+ document.getElementById("ttl").innerHTML=`<span style="background:#ffc4a3">Movies</span> · Fonki's Collection`;
  document.getElementById("sub").textContent="Mis películas favoritas, con una breve sinopsis y dónde verlas legalmente en España. Filtra por género o plataforma, o busca por título, director o actor.";
  const vp=MV.filter(m=>(mvState.genre==="all"||m.genre===mvState.genre)&&mvPlatformMatch(m,mvState.platform)&&mvSearch(m,state.q));
  document.getElementById("stats").innerHTML=stat(MV.length,"Películas")+stat(mvSubCount(),"Por suscripción")+stat(vp.length,"Mostrando");
@@ -637,7 +638,7 @@ function mvAfterRender(){
 function renderConspiraciones(){
  const cfg=SEC.conspiraciones,m=cfg.d.meta||{},posts=cfg.d.posts||[],order=m.order||[];
  const M=document.getElementById("main");M.className="";
- document.getElementById("ttl").innerHTML=`<span style="background:#d9c7a3">Conspiraciones</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span style="background:#d9c7a3">Conspiraciones</span> · Fonki's Collection`;
  document.getElementById("sub").textContent="Las publicaciones de tu colección de Instagram «Conspiraciones no tan conspiraciones», con el titular de cada vídeo y el enlace al post. Usa los apartados o el buscador para filtrar por titular, descripción, cuenta o apartado.";
  const vp=posts.filter(cpMatch);
  document.getElementById("stats").innerHTML=stat(posts.length,"Publicaciones")+stat(order.length,"Apartados")+stat(vp.length,"Mostrando");
@@ -658,7 +659,7 @@ function renderConspiraciones(){
 
 function vidLi(v){const sub=[v.channel,v.duration,v.views!=null?kstars(v.views)+" visitas":""].filter(Boolean).join(" · ");
  return `<li class="${v.kind==="canal"?"ch":""}"><span><a href="${esc(v.url)}" target="_blank" rel="noopener" title="${esc(v.yt_title||v.title)}">${esc(v.title)}</a>${v.kind==="canal"?'<span class="kind" style="margin-left:5px">canal</span>':""}${v.low?`<span class="low" title="${esc(v.low)}">ojo</span>`:""}
-  <span class="au">${esc(sub)}</span><span class="bd">${srcBadges(v.sources)}</span></span></li>`;}
+  <span class="au">${esc(sub)}</span></span></li>`;}
 function vpostMatch(p){const vs=p.videos.filter(v=>srcOK(v.sources));if(p.videos.length&&!vs.length)return false;
  if(!state.q)return true;return (p.author+" "+p.description+" "+p.caption+" "+p.videos.map(v=>v.title+" "+v.channel).join(" ")+" "+(DATA.videos.meta.themes[p.theme]||"")).toLowerCase().includes(state.q);}
 function ventry(p,wrap){const vs=p.videos.filter(v=>srcOK(v.sources));
@@ -674,7 +675,7 @@ function vrow(v){return `<li><a class="row" href="${esc(v.url)}" target="_blank"
   <div class="meta">${srcBadges(v.sources)}${postTags(v.posts)}</div></li>`;}
 function renderVideos(){
  const cfg=SEC.videos,m=cfg.d.meta;
- document.getElementById("ttl").innerHTML=`<span style="background:#ff8a8a">Videos YT</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span style="background:#ff8a8a">Videos YT</span> · Fonki's Collection`;
  document.getElementById("sub").textContent=cfg.sub; Q.placeholder=cfg.ph;
  document.getElementById("stats").innerHTML=stat(m.posts,"Publicaciones")+stat(m.unique_videos,"Vídeos únicos")+stat(m.unique_channels,"Canales");
  document.getElementById("foot").textContent="Generado el 24/11/2026. "+cfg.foot;
@@ -705,7 +706,7 @@ function ckMatch(r){if(!ckState.subs.has(r.sub))return false;if(ckState.link&&!r
  return (r.name+" "+r.description+" "+r.author+" "+(r.search||"")).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(state.q.normalize("NFD").replace(/[\u0300-\u036f]/g,""));}
 function renderCocina(){
  const cfg=SEC.cocina,m=cfg.d.meta;
- document.getElementById("ttl").innerHTML=`<span style="background:var(--green)">Cocina</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span style="background:var(--green)">Cocina</span> · Fonki's Collection`;
  document.getElementById("sub").textContent=cfg.sub; Q.placeholder=cfg.ph;
  const list=cfg.d.recipes.filter(ckMatch);
  document.getElementById("stats").innerHTML=stat(m.posts,"Publicaciones")+stat(m.with_link,"Con enlace")+stat(list.length,"Mostrando");
@@ -734,7 +735,7 @@ const state={sec:"home",view:"cat",q:"",src:new Set(Object.keys(SRC)),open:new S
 const F=document.getElementById("filters");
 Object.entries(SRC).forEach(([k,v])=>{const b=document.createElement("button");b.className=`chip on s-${k}`;b.textContent=v;
  b.onclick=()=>{state.src.has(k)?state.src.delete(k):state.src.add(k);b.classList.toggle("on");render();};F.appendChild(b);});
-document.getElementById("legend").innerHTML="<b>Fuentes:</b> "+Object.entries(SRC).map(([k,v])=>`<span class="src s-${k}">${v}</span>`).join(" ");
+
 document.querySelectorAll("#views button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#views button").forEach(x=>x.classList.remove("on"));b.classList.add("on");state.view=b.dataset.v;render();});
 const Q=document.getElementById("q"); Q.addEventListener("input",e=>{state.q=e.target.value.trim().toLowerCase();render();});
 function route(){let h=location.hash.replace("#","");nmState.sub="all";nmState.shown=NM_STEP;
@@ -748,7 +749,7 @@ const srcOK=s=>[...s].some(x=>state.src.has(x));
 function siteMatch(S,cfg){if(!srcOK(S.sources))return false;if(!state.q)return true;
  const hay=[S.url,S.label,S.gh_description||"",cfg.d.meta.categories[[...S.cats][0]]||"",...S.posts.map(p=>p.author+" "+p.description)].join(" ").toLowerCase();return hay.includes(state.q);}
 const postTags=ps=>ps.map(p=>`<a class="pt" href="${esc(p.url)}" target="_blank" rel="noopener" title="${esc(p.description)}">@${esc(p.author)}</a>`).join("");
-const srcBadges=s=>[...s].map(x=>`<span class="src s-${x}">${SRC[x]}</span>`).join("");
+const srcBadges=s=>"";
 function row(S){const gh=state.sec==="github";
  const sub=S.kind==="repo"?(S.repo+(S.gh_description?" · "+S.gh_description:"")):short(S.url);
  return `<li><a class="row${gh?" gh":""}" href="${esc(S.url)}" target="_blank" rel="noopener" title="${esc(S.gh_description||S.label)}">
@@ -761,7 +762,7 @@ function card(id,title,tagline,list,pink){const LIM=8,open=state.open.has(id),sh
 const byMent=(a,b)=>b.posts.length-a.posts.length||(b.stars||0)-(a.stars||0)||a.label.localeCompare(b.label);
 function stat(b,s){return `<div class="stat"><b>${b}</b><small>${s}</small></div>`;}
 function renderHome(){
- document.getElementById("ttl").innerHTML='<span>Mi colección</span> · webs, repos, libros, vídeos, cocina, música, hacking, salud, producción y mensajes';
+ document.getElementById("ttl").innerHTML=`<span>Fonki's Collection</span> · webs, repos, libros, vídeos, cocina, música, hacking, salud, producción y mensajes`;
  document.getElementById("sub").textContent="Todo lo guardado en tus colecciones de Instagram «Web sites», «Github», «Books», «Videos yt», las cinco de cocina (Cooking, Postres, Breads, Salsas y Drinks), «DOCUMENTALES», «ID's» (las 15 más recientes), «Music 4 listen», «Haking», «Security», «Homelab», «Natural health», «Production» y «Message», ordenado por temas. Entra en cada bloque para ver categorías, publicaciones y la lista A–Z.";
  const w=DATA.web.meta,g=DATA.github.meta,bm=DATA.books.meta,vm=DATA.videos.meta,cm=DATA.cocina.meta,dm=DATA.documentales.meta,im=DATA.ids.meta,mm=DATA.music4listen.meta;
  document.getElementById("stats").innerHTML=stat(w.posts+g.posts+bm.posts+vm.posts+cm.posts+dm.posts+im.posts+mm.posts+GEN.reduce((a,x)=>a+DATA[x.k].meta.posts,0),"Publicaciones")+stat(9+GEN.length,"Bloques");
@@ -834,7 +835,7 @@ function renderCurrent(){
  if(state.sec==="movies") return renderMovies();
  if(SEC[state.sec]&&SEC[state.sec].gen) return renderGen(state.sec);
  const cfg=SEC[state.sec],m=cfg.d.meta,gh=state.sec==="github";
- document.getElementById("ttl").innerHTML=`<span>${cfg.title}</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span>${cfg.title}</span> · Fonki's Collection`;
  document.getElementById("sub").textContent=cfg.sub; Q.placeholder=cfg.ph;
  document.getElementById("stats").innerHTML=stat(m.posts,"Publicaciones")+(gh?stat(m.unique_repos,"Repos únicos")+stat(m.other_sites+m.profiles,"Otras webs"):stat(m.unique,"Webs únicas")+stat(m.mentions,"Menciones"));
  document.getElementById("foot").textContent="Generado el 24/11/2026. "+cfg.foot;
@@ -858,7 +859,7 @@ function renderCurrent(){
    html+=`<section class="card post"><span class="badge">${p.sites.length}</span><h2>@${esc(p.author)}</h2>
     <p class="who"><a href="${esc(p.url)}" target="_blank" rel="noopener">Ver en Instagram ↗</a> ${p.accessible===false?'<span class="warn">no accesible sin login</span>':""}</p>
     <p class="d">${esc(p.description)}</p>${p.caption?`<details><summary>Texto original</summary>${esc(p.caption)}</details>`:""}
-    <div class="sites">${p.no_site?`<span class="nosite">${gh?"sin repo":"sin web"}</span>`:sites.map(s=>`<a class="sbtn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.gh_description||s.label)} · ${s.sources.map(x=>SRC[x]).join(", ")}"><img loading="lazy" src="${fav(s.kind&&s.kind!=="web"?"github.com":s.domain)}" alt="">${esc(short(s.url))}${s.kind==="repo"?` <span class="star">★ ${kstars(s.stars)}</span>`:""}<span class="dots">${s.sources.map(x=>`<span class="dot d-${x}"></span>`).join("")}</span></a>`).join("")}</div></section>`;});
+    <div class="sites">${p.no_site?`<span class="nosite">${gh?"sin repo":"sin web"}</span>`:sites.map(s=>`<a class="sbtn" href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.gh_description||s.label)}"><img loading="lazy" src="${fav(s.kind&&s.kind!=="web"?"github.com":s.domain)}" alt="">${esc(short(s.url))}${s.kind==="repo"?` <span class="star">★ ${kstars(s.stars)}</span>`:""}</a>`).join("")}</div></section>`;});
  }
  M.innerHTML=html||'<div class="empty">No hay resultados con esos filtros.</div>';
  M.querySelectorAll(".viewall").forEach(b=>b.onclick=()=>{const id=b.dataset.id;state.open.has(id)?state.open.delete(id):state.open.add(id);render();});
@@ -874,7 +875,7 @@ function postMatch(p){const bs=p.books.filter(b=>srcOK(b.sources));if(p.books.le
 function entry(p,wrap){const bs=p.books.filter(b=>srcOK(b.sources));
  const inner=`${p.books.length?`<ul class="bt">${bs.map(bookLi).join("")}</ul>`:`<span class="nobook">sin libro</span>`}
   <p class="who2">@${esc(p.author||"desconocido")} · ${esc(p.description)}${p.accessible===false?' <span class="warn">no accesible sin login</span>':""}</p>
-  ${p.snippet?`<div class="snip"><span class="lab">Fragmento de la publicación · ${esc(p.snippet_source)}</span>${hl(p.snippet,p.books.flatMap(b=>b.highlight))}</div>`:""}
+  ${p.snippet?`<div class="snip"><span class="lab">Fragmento de la publicación</span>${hl(p.snippet,p.books.flatMap(b=>b.highlight))}</div>`:""}
   <a class="igl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en Instagram ↗</a>`;
  return wrap?`<section class="card post"><span class="badge">${p.books.length}</span>${inner}</section>`:`<div class="bk">${inner}</div>`;}
 function bcard(id,title,tagline,list,pink){const LIM=3,open=state.open.has(id),shown=open?list:list.slice(0,LIM);
@@ -885,7 +886,7 @@ function brow(b){const u=b.url||((b.links||[])[0]||{}).url||"#";return `<li><a c
   <div class="meta">${b.low_confidence?`<span class="low" title="${esc(b.low_confidence)}">baja confianza</span>`:""}${srcBadges(b.sources)}${postTags(b.posts)}${readLinks(b)}</div></li>`;}
 function renderBooks(){
  const cfg=SEC.books,m=cfg.d.meta;
- document.getElementById("ttl").innerHTML=`<span>Books</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span>Books</span> · Fonki's Collection`;
  document.getElementById("sub").textContent=cfg.sub; Q.placeholder=cfg.ph;
  document.getElementById("stats").innerHTML=stat(m.posts,"Publicaciones")+stat(m.unique,"Libros únicos")+stat(m.mentions,"Menciones");
  document.getElementById("foot").textContent="Generado el 24/11/2026. "+cfg.foot;
@@ -911,13 +912,13 @@ function renderBooks(){
  M.querySelectorAll(".viewall").forEach(b=>b.onclick=()=>{const id=b.dataset.id;state.open.has(id)?state.open.delete(id):state.open.add(id);render();});
 }
 
-function filmLi(f){return `<li><span><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.link_via)}">${esc(f.title)}</a>${f.low_confidence?`<span class="low" title="${esc(f.low_confidence)}">baja confianza</span>`:""}<span class="au">${esc(f.author||[f.director,f.year].filter(Boolean).join(" · "))}</span><span class="bd">${srcBadges(f.sources)}</span></span></li>`;}
+function filmLi(f){return `<li><span><a href="${esc(f.url)}" target="_blank" rel="noopener" title="${esc(f.link_via)}">${esc(f.title)}</a>${f.low_confidence?`<span class="low" title="${esc(f.low_confidence)}">baja confianza</span>`:""}<span class="au">${esc(f.author||[f.director,f.year].filter(Boolean).join(" · "))}</span></span></li>`;}
 function dpostMatch(p){const fs=p.films.filter(f=>srcOK(f.sources));if(p.films.length&&!fs.length)return false;
  if(!state.q)return true;return (p.author+" "+p.description+" "+p.snippet+" "+p.films.map(f=>f.title+" "+(f.director||"")+" "+(f.year||"")).join(" ")+" "+(DATA.documentales.meta.themes[p.theme]||"")).toLowerCase().includes(state.q);}
 function dentry(p,wrap){const fs=p.films.filter(f=>srcOK(f.sources));
  const inner=`${p.films.length?`<ul class="bt film">${fs.map(filmLi).join("")}</ul>`:`<span class="nobook">sin documental</span>`}
   <p class="who2">@${esc(p.author||"desconocido")} · ${esc(p.description)}${p.accessible===false?' <span class="warn">no accesible sin login</span>':""}</p>
-  ${p.snippet?`<div class="snip"><span class="lab">Fragmento de la publicación · ${esc(p.snippet_source)}</span>${hl(p.snippet,p.films.flatMap(f=>f.highlight||[f.title]))}</div>`:""}
+  ${p.snippet?`<div class="snip"><span class="lab">Fragmento de la publicación</span>${hl(p.snippet,p.films.flatMap(f=>f.highlight||[f.title]))}</div>`:""}
   <a class="igl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en Instagram ↗</a>`;
  return wrap?`<section class="card post"><span class="badge">${p.films.length}</span>${inner}</section>`:`<div class="bk">${inner}</div>`;}
 function dcard(id,title,tagline,list,pink){const LIM=3,open=state.open.has(id),shown=open?list:list.slice(0,LIM);
@@ -928,7 +929,7 @@ function drow(f){return `<li><a class="row" href="${esc(f.url)}" target="_blank"
   <div class="meta">${f.low_confidence?`<span class="low" title="${esc(f.low_confidence)}">baja confianza</span>`:""}${srcBadges(f.sources)}${postTags(f.posts)}</div></li>`;}
 function renderDocs(){
  const cfg=SEC.documentales,m=cfg.d.meta;
- document.getElementById("ttl").innerHTML=`<span>Documentales</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span>Documentales</span> · Fonki's Collection`;
  document.getElementById("sub").textContent=cfg.sub; Q.placeholder=cfg.ph;
  document.getElementById("stats").innerHTML=stat(m.posts,"Publicaciones")+stat(m.unique,"Documentales únicos")+stat(m.mentions,"Menciones");
  document.getElementById("foot").textContent="Generado el 25/11/2026. "+cfg.foot;
@@ -962,7 +963,7 @@ function byDate(list,rank){const a=list.slice().sort((x,y)=>rank(x)-rank(y));ret
 function dateCard(n,inner,noun){return `<section class="card"><span class="badge">${n}</span><h2>${state.view==="old"?"Más antiguo":"Más nuevo"}</h2><p class="tag">“${state.view==="old"?"Por fecha de inclusión: lo guardado hace más tiempo primero":"Por fecha de inclusión: lo guardado más recientemente primero"}</p>${inner}</section>`;}
 route();
 
-function songLi(s){return `<li><span><a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.link_via||s.url||"")}">${esc(s.title)}</a>${s.low_confidence?`<span class="low" title="${esc(s.low_confidence)}">probable</span>`:""}<span class="au">${esc(s.artist||"")}</span>${ytBtn(s)}${s.whosampled?`<a class="ytb sch" href="${esc(s.whosampled)}" target="_blank" rel="noopener" title="Ver samples en WhoSampled">WhoSampled ↗</a>`:""}<span class="bd">${srcBadges(s.sources||[])}</span></span></li>`;}
+function songLi(s){return `<li><span><a href="${esc(s.url)}" target="_blank" rel="noopener" title="${esc(s.link_via||s.url||"")}">${esc(s.title)}</a>${s.low_confidence?`<span class="low" title="${esc(s.low_confidence)}">probable</span>`:""}<span class="au">${esc(s.artist||"")}</span>${ytBtn(s)}${s.whosampled?`<a class="ytb sch" href="${esc(s.whosampled)}" target="_blank" rel="noopener" title="Ver samples en WhoSampled">WhoSampled ↗</a>`:""}</span></li>`;}
 function spostMatch(p){const ss=(p.songs||[]).filter(s=>srcOK(s.sources||[]));if((p.songs||[]).length&&!ss.length)return false;
  if(!state.q)return true;const cfg=SEC[state.sec];
  return (p.author+" "+(p.description||"")+" "+(p.snippet||"")+" "+(p.songs||[]).map(s=>(s.title||"")+" "+(s.artist||"")).join(" ")+" "+((cfg.d.meta.themes||{})[p.theme]||"")+" "+(cfg.tag[p.theme]||"")).toLowerCase().includes(state.q);}
@@ -1008,7 +1009,7 @@ function renderSongs(sec){
 }
 
 function genLi(it,ic){const nm=it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener" title="${esc(it.url)}">${esc(it.name)}</a>`:`<b>${esc(it.name)}</b>`;
- return `<li data-ic="${ic}"><span>${nm}${it.note==="baja"?'<span class="low" title="Deducido: el post no da el nombre exacto">deducido</span>':""}${it.note==="comentario"?'<span class="src s-comment" style="margin-left:4px">comentario</span>':""}${it.by?`<span class="by">— ${esc(it.by)}</span>`:""}${it.desc?`<span class="gd">${esc(it.desc)}</span>`:""}${(it.links||[]).length?`<span class="gd">${it.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800">🔗 ${esc(l.label||host(l.url))}</a>`).join(" · ")}</span>`:""}</span></li>`;}
+ return `<li data-ic="${ic}"><span>${nm}${it.by?`<span class="by">— ${esc(it.by)}</span>`:""}${it.desc?`<span class="gd">${esc(it.desc)}</span>`:""}${(it.links||[]).length?`<span class="gd">${it.links.map(l=>`<a href="${esc(l.url)}" target="_blank" rel="noopener" style="font-size:12.5px;font-weight:800">🔗 ${esc(l.label||host(l.url))}</a>`).join(" · ")}</span>`:""}</span></li>`;}
 function gpostMatch(p){if(!state.q)return true;const cfg=SEC[state.sec];
  return (p.author+" "+(p.description||"")+" "+(p.snippet||"")+" "+(p.items||[]).map(i=>(i.name||"")+" "+(i.desc||"")+" "+(i.by||"")).join(" ")+" "+(((cfg.d.meta.themes||{})[p.theme]||{}).label||"")).toLowerCase().includes(state.q);}
 function gentry(p,ic){const its=p.items||[];
@@ -1026,7 +1027,7 @@ function nhCard(p,ic,col){const its=p.items||[];
   <div class="ft"><span class="by">@${esc(p.author||"desconocido")}${p.accessible===false?' · <span class="warn">no accesible sin login</span>':""}</span><a class="igl" href="${esc(p.url)}" target="_blank" rel="noopener">Ver en Instagram ↗</a></div></article>`;}
 function renderGen(sec){const cfg=SEC[sec],m=cfg.d.meta,g=cfg.gen,posts=cfg.d.posts,isNH=sec==="naturalhealth";
  const M=document.getElementById("main");M.className=(isNH&&state.view==="cat")?"":"grid";
- document.getElementById("ttl").innerHTML=isNH?`<span style="background:#c8f7a1">${esc(cfg.title)}</span> · mi colección`:`<span>${esc(cfg.title)}</span>`;
+ document.getElementById("ttl").innerHTML=isNH?`<span style="background:#c8f7a1">${esc(cfg.title)}</span> · Fonki's Collection`:`<span>${esc(cfg.title)}</span>`;
  document.getElementById("sub").textContent=cfg.sub;
  const vp=posts.filter(p=>(!isNH||nhState.subs.has(p.theme))&&gpostMatch(p));
  document.getElementById("stats").innerHTML=stat(m.posts,"Publicaciones")+stat(m.items,g.noun)+(isNH?stat(vp.length,"Mostrando"):stat(cfg.order.filter(c=>posts.some(p=>p.theme===c)).length,"Temas"));
@@ -1058,7 +1059,7 @@ function nmSongsHTML(sec){const keep=state.sec;const keepOpen=state.open;state.s
  return M.innerHTML;}
 function renderNewMusic(){
  const M=document.getElementById("main"),iga=DATA.igaudio.tracks,im=DATA.ids.meta,mm=DATA.music4listen.meta;
- document.getElementById("ttl").innerHTML=`<span style="background:#ffd23f">New Music</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span style="background:#ffd23f">New Music</span> · Fonki's Collection`;
  document.getElementById("sub").textContent="Toda tu música junta: los audios que guardaste en Instagram, tu colección «Music 4 listen», tu colección «ID's» y tu colección «Samples». Usa los botones de apartado para ver solo uno, o el buscador para encontrar una canción o un artista en todos.";
  document.getElementById("stats").innerHTML=stat(nmTotal(),"Temas en total")+stat(iga.length,"Audio de Instagram")+stat(mm.songs,"Music 4 listen")+stat(im.songs,"ID's")+stat(DATA.samples.meta.songs,"Samples");
  Q.placeholder="Buscar canción, artista o palabra clave…  (p. ej. «Khruangbin», «dub», «Shonky»)";
@@ -1078,7 +1079,7 @@ function renderNewMusic(){
   html+=`<div class="grid nmsub">${inner}</div>`;});
  M.className="";
  M.innerHTML=html||'<p class="empty">Nada con esos filtros.</p>';
- document.getElementById("ttl").innerHTML=`<span style="background:#ffd23f">New Music</span> · mi colección`;
+ document.getElementById("ttl").innerHTML=`<span style="background:#ffd23f">New Music</span> · Fonki's Collection`;
  document.getElementById("sub").textContent="Toda tu música junta: los audios que guardaste en Instagram, tu colección «Music 4 listen», tu colección «ID's» y tu colección «Samples». Usa los botones de apartado para ver solo uno, o el buscador para encontrar una canción o un artista en todos.";
  document.getElementById("stats").innerHTML=stat(nmTotal(),"Temas en total")+stat(iga.length,"Audio de Instagram")+stat(mm.songs,"Music 4 listen")+stat(im.songs,"ID's")+stat(DATA.samples.meta.songs,"Samples");
  Q.placeholder="Buscar canción, artista o palabra clave…  (p. ej. «Khruangbin», «dub», «Shonky»)";
